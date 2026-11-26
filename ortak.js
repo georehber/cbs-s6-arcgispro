@@ -96,13 +96,8 @@ const ilBase = (fill) => G.il.map(p => `<path class="land" d="${p.d}"${fill ? ` 
 /* ---------- Basliklar ---------- */
 function header(q){
   return `<header class="hdr">
-    <div class="hrow">
-      <a class="back" href="index.html">‹ Tüm sorular</a><span class="sp"></span>
-      <span class="timer" id="qTimer" title="Bu soruda geçen süre">00:00</span>
-      <button class="chip" id="qGo">Başlat</button><button class="chip" id="qReset" title="Süreyi sıfırla">Sıfırla</button>
-    </div>
-    <div class="hrow">
-      <div style="flex:1;min-width:0">
+    <div class="hrow" style="align-items:flex-start;row-gap:10px">
+      <div style="flex:1;min-width:260px">
         <h1 class="htitle">Soru ${q.n} · ${esc(q.ad)}</h1>
         <div class="hrow" style="margin-top:6px">
           ${q.kritik ? '<span class="tag krit">KRİTİK ADIM</span>' : '<span class="tag gray">Kritik değil</span>'}
@@ -110,6 +105,8 @@ function header(q){
           <span class="tag gray" id="qDurumTag"></span>
         </div>
       </div>
+      <div class="hrow qtime"><span class="timer" id="qTimer" title="Bu soruda geçen süre">00:00</span>
+      <button class="chip" id="qGo">Başlat</button><button class="chip" id="qReset" title="Süreyi sıfırla">Sıfırla</button></div>
     </div>
     <div class="toptabs">${tabBtns()}</div>
   </header>`;
@@ -119,11 +116,18 @@ const tabBtns = () => `<button class="tab" data-go="soru">${IC.soru}Soru</button
     <button class="tab" data-go="cevap">${IC.cevap}Cevap</button>
     <button class="tab" data-go="not">${IC.not}Sonucum</button>`;
 function sideList(cur){
-  return `<aside class="side"><a class="back" href="index.html">‹ Ana sayfa</a><div class="brand">Sorular</div><div class="group">` +
+  return `<nav class="topnav"><div class="in">
+    <a class="brand" href="index.html"><b>CBS S6</b><span>ArcGIS Pro Denemesi</span></a>
+    <div class="qnav">` +
     Q.map(q => {
-      const s = qs(q.n), tg = {dogru: '<span class="tag ok">✓</span>', yanlis: '<span class="tag bad">✕</span>', tekrar: '<span class="tag krit">!</span>'}[s.durum] || "";
-      return `<a class="li st-${s.durum || "yok"}${q.n === cur ? " cur" : ""}" href="soru${pad(q.n)}.html"><span class="n">${q.n}</span><span class="m"><b>${esc(q.ad)}</b><small>${esc(q.by)}${q.kritik ? " · kritik" : ""}</small></span>${tg}</a>`;
-    }).join("") + `</div></aside>`;
+      const d = qs(q.n).durum || "yok";
+      return `<a class="st-${d}${q.n === cur ? " cur" : ""}" href="soru${pad(q.n)}.html" title="Soru ${q.n}: ${esc(q.ad)}">${q.n}</a>`;
+    }).join("") + `</div></div></nav>`;
+}
+
+function navOrtala(){
+  const nv = document.querySelector(".qnav"), c = nv && nv.querySelector(".cur");
+  if(c) nv.scrollLeft = c.offsetLeft - nv.offsetLeft - (nv.clientWidth - c.offsetWidth) / 2;
 }
 
 /* ---------- Soru sayfasi ---------- */
@@ -134,7 +138,7 @@ function soruSayfasi(n){
   const dosya = q.dosyalar.length
     ? q.dosyalar.map(d => `<div class="li"><span class="n" style="font-size:10px">${esc(d.split(".").pop().toUpperCase())}</span><span class="m"><b>${esc(d)}</b></span></div>`).join("")
     : `<div class="li"><span class="m"><small>Bu soru için hazır veri dosyası yok.</small></span></div>`;
-  document.body.innerHTML = `<div class="app"><div class="layout">${sideList(n)}<div class="main-col">${header(q)}
+  document.body.innerHTML = `${sideList(n)}<div class="app"><div class="main-col">${header(q)}
   <main>
     <section class="pane" data-p="soru"><div class="cols">
       <div><div class="title">Soru</div><div class="group pad"><div class="soru-metni">${esc(q.soru)}</div></div></div>
@@ -165,8 +169,9 @@ function soruSayfasi(n){
       ${prev ? `<a class="btn" href="soru${pad(prev.n)}.html">‹ Soru ${prev.n}</a>` : `<span style="flex:1"></span>`}
       ${next ? `<a class="btn" href="soru${pad(next.n)}.html">Soru ${next.n} ›</a>` : `<a class="btn" href="index.html">Bitti: Özet ›</a>`}
     </div>
-  </main></div></div>
+  </main></div>
   <nav class="tabbar">${tabBtns()}</nav></div>`;
+  navOrtala();
 
   /* sekmeler */
   const setTab = name => {
@@ -249,7 +254,7 @@ function soruSayfasi(n){
   };
   seg.querySelectorAll("button").forEach(b => b.onclick = () => {
     s.durum = b.dataset.v; save(); drawSeg(); toast("Kaydedildi: " + DURUM[s.durum]);
-    const sd = document.querySelector(".side"); if(sd) sd.outerHTML = sideList(n);
+    const sd = document.querySelector(".topnav"); if(sd) sd.outerHTML = sideList(n); navOrtala();
   });
   drawSeg();
   const nt = $("qNot"); nt.value = s.not || "";
@@ -546,11 +551,12 @@ function sortTable(T, cols, rows, def, fmt, search){
 /* ---------- Ana sayfa ---------- */
 function anaSayfa(){
   document.title = "CBS S6 ArcGIS Pro Denemesi";
-  document.body.innerHTML = `<div class="app">
+  document.body.innerHTML = `${sideList(0)}<div class="app">
   <header class="hdr">
-    <div class="hrow"><span class="timer" id="exTimer" title="Kalan sınav süresi">150:00</span><span class="sp"></span>
-      <button class="btn green sm" id="exGo">Sınavı başlat</button><button class="chip" id="exReset">Sıfırla</button></div>
-    <div><h1 class="htitle">ArcGIS Pro Uygulama Denemesi</h1><div class="hsub">CBS Uzmanı (Seviye 6) · 10 soru · 150 dakika · Geçme: 8 doğru + tüm kritik adımlar</div></div>
+    <div class="hrow" style="align-items:flex-start;row-gap:10px">
+    <div style="flex:1;min-width:260px"><h1 class="htitle">ArcGIS Pro Uygulama Denemesi</h1><div class="hsub">CBS Uzmanı (Seviye 6) · 10 soru · 150 dakika · Geçme: 8 doğru + tüm kritik adımlar</div></div>
+    <div class="hrow qtime"><span class="timer" id="exTimer" title="Kalan sınav süresi">150:00</span>
+      <button class="btn green sm" id="exGo">Sınavı başlat</button><button class="chip" id="exReset">Sıfırla</button></div></div>
   </header>
   <main><div class="cols">
     <div>
