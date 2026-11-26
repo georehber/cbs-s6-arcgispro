@@ -2,7 +2,7 @@
 
 ArcGIS Pro ile çözülecek 10 soruluk deneme sınavının çalışma sitesi. Her soru için adım adım çözüm, cevap anahtarı, kendini kontrol etme kutusu ve indirilebilir veri dosyaları var.
 
-Site: https://georehber.github.io/cbs-s6-arcgispro/
+Site: https://georehber.com/cbs-s6-arcgispro/
 
 ## İndirme
 
