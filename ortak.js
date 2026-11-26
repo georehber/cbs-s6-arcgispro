@@ -150,20 +150,20 @@ function soruSayfasi(n){
       <button class="btn blue" data-goto="cozum">Çözüme başla</button></div>
     </div></section>
     <section class="pane" data-p="cozum"><div class="cols">
-      <div><div class="prog"><div class="bar"><i id="progBar"></i></div><span id="progTxt"></span></div>
+      <div><details class="sm"><summary>Soru metnini göster</summary><div class="soru-metni" style="font-size:14px">${esc(q.soru)}</div></details>
+      <div class="prog"><div class="bar"><i id="progBar"></i></div><span id="progTxt"></span></div>
       <ul class="steps" id="steps"></ul>
-      <div class="hint">Klavye: → ya da Boşluk sonraki adım · ← geri</div></div>
-      <div><div id="cozumEk" style="display:flex;flex-direction:column;gap:12px"></div>
-      <div class="title">Soru metni</div><div class="group pad"><div class="soru-metni" style="font-size:14px">${esc(q.soru)}</div></div></div>
+      <div class="hint">Klavye: → ya da Boşluk sonraki adım · ← geri</div>
+      <div id="cozumEk" style="display:flex;flex-direction:column;gap:12px"></div></div>
     </div></section>
     <section class="pane" data-p="cevap"><div id="cevapBox" style="display:flex;flex-direction:column;gap:12px"></div></section>
     <section class="pane" data-p="not"><div class="cols">
-      <div><div class="title">Notlarım</div>
-      <textarea id="qNot" rows="12" placeholder="Bu soruda takıldığın yer, hatırlaman gereken ayar..."></textarea>
-      <div class="hint">Notlar sadece bu tarayıcıda saklanır.</div></div>
       <div><div class="title">Sonucum</div>
       <div class="seg" id="durumSeg">${Object.entries(DURUM).map(([k, v]) => `<button data-v="${k}">${v}</button>`).join("")}</div>
       <div class="hint">Cevabı kontrol ettikten sonra işaretle. Ana sayfadaki ilerleme ve geçme durumu buna göre hesaplanır.</div></div>
+      <div><div class="title">Notlarım</div>
+      <textarea id="qNot" rows="8" placeholder="Bu soruda takıldığın yer, hatırlaman gereken ayar..."></textarea>
+      <div class="hint">Notlar sadece bu tarayıcıda saklanır.</div></div>
     </div></section>
     <div class="pager">
       ${prev ? `<a class="btn" href="soru${pad(prev.n)}.html">‹ Soru ${prev.n}</a>` : `<span style="flex:1"></span>`}
@@ -561,19 +561,18 @@ function anaSayfa(){
   <main><div class="cols">
     <div>
     <div class="prog"><div class="bar"><i id="pBar"></i></div><span id="pTxt"></span></div>
+    <div class="box" id="gecme"></div>
     <div class="title">Sorular</div>
     <div class="group" id="qList"></div>
     </div><div>
-    <div class="title">Geçme durumu</div>
-    <div class="box" id="gecme"></div>
-    <div class="title">Görünüm</div>
-    <div class="themes" id="themes"></div>
     <div class="title">Veri</div>
     <div class="group">
       <a class="li" href="indir/CBS_S6_ArcGISPro_deneme_veri.zip" download><span class="m"><b style="color:var(--blue)">Tüm deneme verisini indir (zip, 14 MB)</b><small>CBS_S6_ArcGISPro_deneme_veri.zip</small></span><span class="arr">›</span></a>
       <a class="li" href="indir/CBS_S6_cevap_anahtari.zip" download><span class="m"><b style="color:var(--blue)">Cevap anahtarını indir (zip)</b><small>CBS_S6_cevap_anahtari.zip</small></span><span class="arr">›</span></a>
       <a class="li" href="${KOK}BENI_OKU.txt"><span class="m"><b style="color:var(--blue)">BENI_OKU.txt</b><small>Veri kaynakları ve kurallar</small></span><span class="arr">›</span></a>
     </div>
+    <div class="title">Görünüm</div>
+    <div class="themes" id="themes"></div>
     <button class="btn" id="resetAll" style="color:var(--red)">Tüm ilerlemeyi sıfırla</button>
   </div></div></main></div>`;
 
