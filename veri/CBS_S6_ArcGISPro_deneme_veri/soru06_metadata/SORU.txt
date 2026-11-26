@@ -1,0 +1,15 @@
+SORU 6 - Metadata (BY.5 - KRİTİK ADIM)
+
+yerlesimler.shp katmanı için aşağıdaki bilgileri içeren metadata hazırlayınız ve
+ISO 19139 formatında cevap.xml adıyla dışa aktarınız.
+
+  Başlık (Title)        : Türkiye Yerleşim Merkezleri
+  Etiketler (Tags)      : yerleşim, nüfus, Türkiye, CBS
+  Özet (Summary)        : Türkiye'deki il merkezleri ve büyük yerleşimlerin nokta verisi
+  Açıklama              : 83 yerleşim; nüfus alanı yerleşimin metropol nüfus tahminidir.
+  Kaynak (Credits)      : Natural Earth 10m Populated Places
+  Kullanım kısıtı       : Eğitim amaçlıdır, resmi kullanıma uygun değildir.
+  İletişim / kurum      : GeoRehber
+  Koordinat sistemi     : WGS 1984 (otomatik gelmeli, kontrol ediniz)
+
+Süre hedefi: 10 dakika

@@ -1,0 +1,11 @@
+SORU 5 - Topolojik hata kontrolü (BY.3 - KRİTİK ADIM)
+
+ilceler.shp dosyası İzmir'in 30 ilçesini içermektedir (TUREF / TM27, EPSG:5253).
+Sayısallaştırma sırasında bazı ilçe poligonları komşu ilçenin içine taşmıştır.
+
+a) Birbiriyle çakışan (overlap) ilçe poligonlarını tespit ediniz.
+b) Hata sayısını ve çakışan ilçe çiftlerini cevap.txt dosyasına yazınız.
+
+Süre hedefi: 15 dakika
+İpucu: Topology için Standard/Advanced lisans gerekir. Basic lisansla da çözülebilir.
+Veri: geoBoundaries gbOpen TUR ADM2 (İzmir ilçeleri); çakışmalar eğitim amaçlı eklenmiştir.

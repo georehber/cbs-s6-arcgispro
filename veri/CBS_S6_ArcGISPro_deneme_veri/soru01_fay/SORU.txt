@@ -1,0 +1,14 @@
+CBS Uzmanı (Seviye 6) - Uygulama Denemesi - SORU 1 (Kritik adım: BY.6 / BY.7)
+
+Kullanmayı tercih ettiğiniz CBS yazılımında il_sinirlari.shp ile faylar.shp
+dosyalarını açınız. Fayların etki alanının 25 km olduğu bilinmektedir.
+Bu bilgi doğrultusunda faylardan etkilenmeyen illeri ve bu illerin
+komşularını bularak seçimi cevap.shp ismiyle kayıt ediniz.
+
+Süre hedefi: 15 dakika
+Koordinat sistemi: WGS 1984 (EPSG:4326) - derece cinsinden!
+
+Veri kaynakları (deneme amaçlı):
+- İl sınırları: geoBoundaries (gbOpen TUR ADM1)
+- Faylar: GEM Global Active Faults (50 km ve üzeri faylar, Türkiye sınırına kırpılmış)
+Not: Bu veri gerçek sınav verisi değildir; sınavdaki veri farklı olacaktır.

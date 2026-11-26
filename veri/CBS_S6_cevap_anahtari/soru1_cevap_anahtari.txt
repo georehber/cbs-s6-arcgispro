@@ -1,0 +1,16 @@
+SORU 1 - CEVAP ANAHTARI (çözmeden açma!)
+
+Faylardan etkilenmeyen iller (4):
+  Bartın (en yakın fay ~49 km), Kırklareli (~41 km), Mardin (~44 km), Zonguldak (~28 km)
+
+cevap.shp - Intersect ile (köşe temasları dahil): 16 il
+  Bartın, Batman, Bolu, Diyarbakır, Düzce, Edirne, İstanbul, Karabük,
+  Kastamonu, Kırklareli, Mardin, Siirt, Şanlıurfa, Şırnak, Tekirdağ, Zonguldak
+
+cevap.shp - Share a line segment with ile (sadece kenar komşuları): 14 il
+  Yukarıdakilerden İstanbul ve Siirt çıkar (bu veride sadece köşeden değiyorlar).
+
+Kontrol:
+  - Veri derece cinsinden: Buffer'da mesafe birimini Kilometers seç ve
+    Method = Geodesic yap.
+  - Seçili kayıt sayısı 16 (veya 14) değilse bir adım kaçmıştır.

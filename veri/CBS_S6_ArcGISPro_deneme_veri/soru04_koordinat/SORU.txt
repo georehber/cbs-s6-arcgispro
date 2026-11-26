@@ -1,0 +1,12 @@
+SORU 4 - Koordinattan nokta üretme ve dönüşüm (BY.2 + BY.3 KRİTİK)
+
+noktalar.xlsx dosyasında bazı yerleşim merkezlerinin TUREF / TM30 (EPSG:5254,
+3 derecelik dilim, DOM 30°) koordinatları verilmiştir. Türk jeodezi notasyonu
+kullanılmıştır:  Y_saga = doğu (sağa) değeri,  X_yukari = kuzey (yukarı) değeri.
+
+a) Noktaları haritada oluşturunuz.
+b) Noktaları WGS 1984 (EPSG:4326) coğrafi koordinat sistemine dönüştürerek
+   cevap.shp adıyla kaydediniz.
+
+Süre hedefi: 15 dakika
+Veri: Natural Earth 10m populated places (Türkiye, 28.5°-31.5°D boylamları arası)

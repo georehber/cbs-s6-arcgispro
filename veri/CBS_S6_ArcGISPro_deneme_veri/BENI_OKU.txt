@@ -1,0 +1,18 @@
+CBS Uzmanı (Seviye 6) - ArcGIS Pro Uygulama Denemesi (10 soru, 150 dk)
+
+Her klasörde bir SORU.txt ve o sorunun verisi var. Gerçek sınav gibi çalışmak için
+10 soruyu tek oturumda, 150 dakikada çöz. Geçme: 8 doğru + tüm kritik adımlar.
+
+Kritik adım soruları (ulusal yeterlilikte * ile işaretli BY.3-BY.8):
+  Soru 1, 2, 3, 4, 5, 6, 7, 8
+Kritik olmayan: Soru 9 (BY.9), Soru 10 (BY.10)
+
+Cevap anahtarı ayrı dosyada gelir; çözmeden açma.
+
+Veri kaynakları (hepsi açık ve gerçek veri):
+- İl/ilçe sınırları: geoBoundaries gbOpen (TUR ADM1/ADM2)
+- Faylar: GEM Global Active Faults Database
+- Nüfus: TÜİK ADNKS 2023 ve 2025 (il toplamları TÜİK Türkiye toplamıyla birebir aynı)
+- Yollar ve yerleşimler: Natural Earth 10m
+Soru 5'teki ilçe çakışmaları eğitim amaçlı bilerek eklenmiştir.
+Soru 8 (NDVI) için Sentinel-2 verisini SORU.txt'deki adımlarla kendin indirmelisin.
