@@ -566,9 +566,6 @@ function anaSayfa(){
     </div><div>
     <div class="title">Geçme durumu</div>
     <div class="box" id="gecme"></div>
-    <div class="title">Cevap anahtarında yapılan düzeltmeler</div>
-    <div class="group" id="fixList"></div>
-    <div class="hint">Tüm cevaplar veriden Python (GeoPandas) ile yeniden hesaplandı. Mor etiketli maddeler anahtara göre düzeltilen ya da eklenen kısımlardır.</div>
     <div class="title">Görünüm</div>
     <div class="themes" id="themes"></div>
     <div class="title">Veri</div>
@@ -602,10 +599,6 @@ function anaSayfa(){
     else if(dogru >= SINAV.gecme && !kritikBos.length){ g.className = "box ok"; g.style.background = ""; g.innerHTML = `<b class="bt">Geçiyorsun</b><p>${dogru} doğru, tüm kritik adımlar tamam.</p>`; }
     else { g.className = "box"; g.style.background = "var(--bluebg)"; g.innerHTML = `<b class="bt" style="color:var(--blue)">Devam</b><p>${dogru} doğru. Geçmek için en az ${SINAV.gecme} doğru ve 1-8 arası tüm kritik soruların doğru olması gerekir.${kritikBos.length ? " İşaretlenmemiş kritik: Soru " + kritikBos.join(", ") + "." : ""}</p>`; }
   };
-  $("fixList").innerHTML = Q.map(q => {
-    const ana = q.duzeltme.filter(d => !/^Anahtar doğru/.test(d)).slice(0, 2);
-    return `<a class="li" href="soru${pad(q.n)}.html"><span class="n">${q.n}</span><span class="m"><b>${esc(q.ad)}</b><small>${ana.map(esc).join(" · ")}</small></span><span class="tag fix">${q.duzeltme.length}</span></a>`;
-  }).join("");
 
   /* sinav sayaci */
   const ex = ST.sinav, LIM = SINAV.dk * 60000;
