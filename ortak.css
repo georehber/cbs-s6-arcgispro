@@ -243,7 +243,8 @@ tr.bad td{background:var(--redbg)}
   .toptabs .tab{flex:none;flex-direction:row;gap:7px;font-size:14px;padding:7px 16px;border-radius:9px}
   .toptabs .tab svg{width:18px;height:18px}
   .toptabs .tab.on{background:var(--panel);box-shadow:var(--shadow);color:var(--blue)}
-  .side{display:flex;flex-direction:column;gap:10px;width:290px;flex:none;padding:18px 0 28px 28px;position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow:auto}
+  .side{display:flex;flex-direction:column;gap:10px;width:290px;flex:none;padding:18px 0 28px 28px;position:sticky;top:0;align-self:flex-start;max-height:100vh;max-height:100dvh;overflow-y:auto;box-sizing:border-box;overscroll-behavior:contain}
+  .side>*{flex:none}
   .side .brand{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;padding:4px 4px 0}
   .side .li{padding:10px 12px;gap:10px}
   .side .li .n{width:26px;height:26px;font-size:12px}
