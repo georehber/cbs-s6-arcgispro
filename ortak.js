@@ -475,14 +475,18 @@ CEVAP[8] = () => `<div class="group pad" style="display:flex;flex-direction:colu
     <li>Değerler sadece 0 ve 1: Float unutulmuş (tam sayı bölmesi).</li>
     <li>Değerler 0 - 200 arası: NDVI raster fonksiyonunda "Scientific Output" kapalı.</li>
     <li>Bitki örtüsü bile 0,3'ün altında: +1000 ofset çıkarılmamış olabilir.</li>
-    <li>Sonuç 100 km²'den büyük: 10 x 10 km kutuda bu imkansız; hücre boyutunu ve birimi kontrol et.</li></ul></div>
+    <li>Sentinel-2 ile sonuç 100 km²'den büyük: 10 x 10 km kutuda bu imkansız; hücre boyutunu ve birimi kontrol et.</li>
+    <li>Sonuç milyonlarca km²: Count (hücre sayısı) km²'ye çevrilmemiş.</li>
+    <li>Landsat 8 / 9'da B8 kullanılmış: B8 pankromatik, yakın kızılötesi B5.</li>
+    <li>Landsat'ta 0,3'ten küçük alan beklenenden çok büyük: sahne kenarındaki 0 değerli dolgu NoData yapılmamış.</li></ul></div>
   ${ndviCalc("2")}`;
 WIRE[8] = () => wireNdvi("2");
 function ndviCalc(sfx = ""){
   return `<div class="title">km² hesaplayıcı</div>
   <div class="group pad" style="display:flex;flex-direction:column;gap:8px">
-    <div class="row"><input id="ndC${sfx}" inputmode="numeric" placeholder="NDVI > 0,3 hücre sayısı (Count)" style="flex:2;min-width:160px"><input id="ndS${sfx}" inputmode="decimal" value="10" title="Hücre boyutu (m)" style="flex:1;min-width:80px"></div>
-    <div class="hint">İkinci kutu hücre boyutu (m). Sentinel-2 B04/B08 için 10.</div>
+    <div class="seg" id="ndU${sfx}"><button data-s="10" class="on">Sentinel-2 (10 m)</button><button data-s="30">Landsat (30 m)</button></div>
+    <div class="row"><input id="ndC${sfx}" inputmode="numeric" placeholder="Value = 1 satırındaki Count" style="flex:2;min-width:160px"><input id="ndS${sfx}" inputmode="decimal" value="10" title="Hücre boyutu (m)" style="flex:1;min-width:80px"></div>
+    <div class="hint">İkinci kutu hücre boyutu (m). Üstteki düğmeler doldurur; farklıysa elle yaz.</div>
     <div class="res idle" id="ndR${sfx}">Hücre sayısını yaz.</div></div>`;
 }
 function wireNdvi(sfx = ""){
@@ -490,18 +494,21 @@ function wireNdvi(sfx = ""){
   const f = () => {
     const n = parseFloat(c.value.replace(/\./g, "").replace(",", ".")), s = parseFloat(sz.value.replace(",", "."));
     if(!(n >= 0) || !(s > 0)){ r.className = "res idle"; r.textContent = "Hücre sayısını yaz."; return; }
-    const km = n * s * s / 1e6;
-    r.className = "res " + (km <= 100 ? "ok" : "bad");
-    r.textContent = `${fmtN(n)} x ${fmtN(s * s)} m² = ${fmtD(km, 3)} km²` + (km > 100 ? " · 10 x 10 km kutu için çok büyük, kontrol et" : "");
+    const km = n * s * s / 1e6, lim = s >= 30 ? 40000 : 100;
+    r.className = "res " + (km <= lim ? "ok" : "bad");
+    r.textContent = `${fmtN(n)} x ${fmtN(s * s)} m² = ${fmtD(km, 3)} km²` + (km > lim ? (s >= 30 ? " · bir Landsat sahnesinden (~33.000 km²) büyük, kontrol et" : " · 10 x 10 km kutu için çok büyük, kontrol et") : "");
   };
-  c.oninput = f; sz.oninput = f;
+  const u = $("ndU" + sfx);
+  const mark = () => u && u.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.s === sz.value.trim()));
+  if(u) u.querySelectorAll("button").forEach(b => b.onclick = () => { sz.value = b.dataset.s; mark(); f(); });
+  c.oninput = f; sz.oninput = () => { mark(); f(); };
 }
 
 CEVAP[6] = () => `<div class="title">cevap.xml içinde aranacaklar</div>
   <div class="tbl-wrap" style="max-height:none"><table><tr><th>Alan</th><th>Beklenen metin</th></tr>
     ${window.SORULAR[5].alanlar.map(([k, v]) => `<tr><td>${esc(k)}</td><td style="white-space:normal">${esc(v)}</td></tr>`).join("")}
     <tr><td>Contact</td><td>GeoRehber</td></tr><tr><td>Spatial reference</td><td>WGS 1984 / EPSG 4326</td></tr></table></div>
-  <div class="box ok"><b class="bt">Hızlı kontrol</b><p>cevap.xml'i not defterinde aç, Ctrl+F ile <code>gmd:MD_Metadata</code>, <code>GeoRehber</code> ve <code>4326</code> ara. Üçü de bulunmalı.</p></div>`;
+  <div class="box ok"><b class="bt">Hızlı kontrol</b><p>cevap.xml'i not defterinde aç, Ctrl+F ile <code>MD_Metadata</code>, <code>GeoRehber</code> ve <code>4326</code> ara. Üçü de bulunmalı.</p></div>`;
 
 CEVAP[9] = () => {
   const top = G.s9.slice(0, 15), mx = top[0][1];
