@@ -267,15 +267,13 @@ function renderCevap(q){
   if(!s.acik){
     box.innerHTML = `<div class="group lock"><div class="ic" style="color:var(--muted)">${IC.kilit}</div>
       <h3>Cevap kilitli</h3><p>Gerçek sınav gibi çalışmak için önce soruyu çöz. Hazır olduğunda cevabı aç.</p>
-      <button class="btn blue sm" id="acBtn" style="padding:0 22px">Cevabı göster</button></div>
-      <div class="box fix"><b class="bt">Cevap anahtarı kontrol edildi</b><p>Bu sorunun cevabı Python (GeoPandas) ile yeniden hesaplanıp kontrol edildi. Düzeltme ve eklemeler cevabın altında.</p></div>`;
+      <button class="btn blue sm" id="acBtn" style="padding:0 22px">Cevabı göster</button></div>`;
     $("acBtn").onclick = () => { s.acik = true; save(); renderCevap(q); };
     return;
   }
   let sag = "";
   if(q.kontrol) sag += kontrolHtml(q);
-  sag += `<div class="title">Düzeltmeler ve eklemeler</div><div class="box fix"><ul>${q.duzeltme.map(d => `<li>${esc(d)}</li>`).join("")}</ul></div>
-        <button class="btn" id="kapatBtn">Cevabı tekrar gizle</button>`;
+  sag += `<button class="btn" id="kapatBtn">Cevabı tekrar gizle</button>`;
   box.innerHTML = `<div class="cols wide-l"><div>${(CEVAP[q.n] || (() => ""))()}</div><div>${sag}</div></div>`;
   $("kapatBtn").onclick = () => { s.acik = false; save(); renderCevap(q); window.scrollTo(0, 0); };
   if(q.kontrol) wireKontrol(q);
@@ -515,12 +513,12 @@ CEVAP[9] = () => {
   return `<div class="title">En çok fay geçen 15 il</div>
   <div class="group bars">${top.map(r => `<div class="br"><span title="${esc(r[0])}">${esc(r[0])}</span><i style="width:${r[1] / mx * 100}%"></i><b>${r[1]}</b></div>`).join("")}</div>
   <div class="box ok"><b class="bt">Özet</b><p>Toplam ${G.s9_toplam_fay} fay parçası. Hiç fay geçmeyen ${G.s9.filter(r => r[1] === 0).length} il: ${G.s9.filter(r => r[1] === 0).map(r => esc(r[0])).join(", ")}. Uzunluklar ArcGIS'in hesaplama yöntemine göre ~%1 farklı çıkabilir; sıralama aynı olmalı.</p></div>
-  <div class="title">81 il · anahtar ve bağımsız hesap</div>
+  <div class="title">81 il</div>
   <input id="s9Q" placeholder="İl ara" autocomplete="off" style="background:var(--panel);box-shadow:var(--shadow)">
   <div class="tbl-wrap"><table id="s9T"></table></div>`;
 };
-WIRE[9] = () => sortTable($("s9T"), [["Sıra", "n"], ["İl", "s"], ["Fay sayısı", "n"], ["Uzunluk (km)", "n"], ["Bağımsız hesap (km)", "n"]],
-  G.s9.map((r, i) => [i + 1, r[0], r[1], r[2], r[4]]), [0, 1],
+WIRE[9] = () => sortTable($("s9T"), [["Sıra", "n"], ["İl", "s"], ["Fay sayısı", "n"], ["Uzunluk (km)", "n"]],
+  G.s9.map((r, i) => [i + 1, r[0], r[1], r[2]]), [0, 1],
   (c, v) => c >= 3 ? fmtD(v, 1) : esc(v), $("s9Q"));
 
 CEVAP[10] = () => `<div class="title">Örnek yerleşim</div>${paftaTaslak()}
