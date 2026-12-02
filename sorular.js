@@ -26,6 +26,7 @@ Koordinat sistemi: WGS 1984 (EPSG:4326) - derece cinsinden!`,
 {
   n: 2, ad: "WMS servisinden katman ekleme", by: "BY.8", kritik: true, dk: 10, klasor: "soru02_wms",
   dosyalar: [],
+  ek: true,
   soru: `Kullanmayı tercih ettiğiniz CBS yazılımında aşağıdaki OGC WMS servisi içerisinde yer alan tüm katmanları haritaya ekleyiniz.
 
   https://tucbs-public-api.csb.gov.tr/trk_hgk_idari_sinir_wms
@@ -34,15 +35,15 @@ Servis katmanlarını haritaya ekledikten sonra tüm veri ekranda gözükecek ş
 
 Not: Bu soru için veri dosyası yoktur; internet bağlantısı gerekir.`,
   adimlar: [
-    {t: "WMS bağlantısı oluştur", s: "Insert sekmesi > Connections > Server > <b>New WMS Server</b>. Server URL alanına adresi yapıştır.<br>Servis testi: <a href=\"https://tucbs-public-api.csb.gov.tr/trk_hgk_idari_sinir_wms?service=WMS&request=GetCapabilities\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--blue)\">GetCapabilities ile aç</a> (katman listesini XML olarak gösterir).", kopya: ["https://tucbs-public-api.csb.gov.tr/trk_hgk_idari_sinir_wms"], h: "Bu adres bir web sayfası değil, WMS servis adresi. Tarayıcıda doğrudan açınca boş görünmesi normal; ArcGIS Pro içine yapıştırılır. Servisin çalıştığını tarayıcıda görmek için adım metnindeki GetCapabilities bağlantısını kullan."},
-    {t: "Tüm katmanları ekle", s: "Catalog paneli > Servers > oluşan .wms bağlantısını aç. En üstteki servis düğümünü haritaya sürükle.", h: "Üst düğümü eklemek tüm alt katmanları tek seferde getirir. Tek tek alt katman eklersen bazıları eksik kalabilir.", uyari: "Contents panelinde tüm alt katmanların kutucuğu işaretli olmalı."},
-    {t: "Görünürlüğü kontrol et", s: "Gri görünen katman varsa ölçek aralığı dışındasın. Katmana sağ tık > <b>Zoom To Layer</b> ya da Türkiye kadrajına yakınlaş.", h: "Bazı WMS katmanları sadece belirli ölçeklerde çizilir."},
-    {t: "Görüntüyü kaydet", s: "Türkiye'nin tamamı kadrajdayken Share > <b>Export Map</b> > File type JPEG > <b>cevap.jpg</b>", h: "Alternatif: Win + Shift + S ile ekran görüntüsü al ve JPG olarak kaydet."}
+    {t: "WMS bağlantısı oluştur", s: "Insert sekmesi > Connections > Server > <b>New WMS Server</b>. Server URL alanına adresi yapıştır. Sorudaki adres şu an boş olduğu için pratikte alttaki İzmir-Manisa adresini kullan.", kopya: ["https://tucbs-public-api.csb.gov.tr/csb_cdp_im_wms", "https://tucbs-public-api.csb.gov.tr/trk_hgk_idari_sinir_wms"], h: "İlki çalışan İzmir-Manisa Çevre Düzeni Planı servisi, ikincisi sorudaki (boş) adres. Sınavda soruda hangi adres verilirse onu yapıştır.", uyari: "Server URL alanına adresi soru işareti ve parametre olmadan yapıştır; GetCapabilities isteğini ArcGIS kendisi ekler."},
+    {t: "Tüm katmanları ekle", s: "Catalog paneli > Servers > oluşan .wms bağlantısını aç. En üstteki servis düğümünü haritaya sürükle.", h: "Üst düğümü eklemek tüm alt katmanları tek seferde getirir. İzmir-Manisa servisinde PLAN grubu altında Alansal, Çizgisel ve Noktasal Kararlar ile Sınırlar alt grupları, toplam 30'dan fazla katman var.", uyari: "Contents panelinde tüm alt katmanların kutucuğu işaretli olmalı."},
+    {t: "Görünürlüğü kontrol et", s: "Gri görünen katman varsa ölçek aralığı dışındasın. Servis katmanına sağ tık > <b>Zoom To Layer</b>, sonra ölçeği 1:1.000.000 civarına getir.", h: "İzmir-Manisa servisindeki bazı katmanlar (örneğin Diğer Arazi Kullanım Alanları, Enerji - Sulama, Özel Kanunlara Tabi Alanlar) sadece 1:2.834.821'den daha yakın ölçekte çizilir. Çok uzaktan bakınca boş görünür."},
+    {t: "Görüntüyü kaydet", s: "Servisin kapsadığı alanın tamamı kadrajdayken Share > <b>Export Map</b> > File type JPEG > <b>cevap.jpg</b>", h: "Alternatif: Win + Shift + S ile ekran görüntüsü al ve JPG olarak kaydet."}
   ],
-  liste: ["WMS bağlantısı hatasız açıldı", "Servisin tüm alt katmanları haritada ve işaretli", "Gri (çizilmeyen) katman kalmadı", "Türkiye'nin tamamı kadrajda", "Dosya adı cevap.jpg ve JPG formatında"],
+  liste: ["WMS bağlantısı hatasız açıldı", "Servisin tüm alt katmanları haritada ve işaretli", "Gri (çizilmeyen) katman kalmadı", "Servisin kapsadığı alanın tamamı kadrajda", "Dosya adı cevap.jpg ve JPG formatında"],
   duzeltme: [
     "Anahtar doğru, ancak sadece kontrol cümlesi vardı. Adım adım çözüm ve kontrol listesi eklendi.",
-    "Not: Servis bu sayfaları hazırlayan ortamdan açılamadı, katman adları doğrulanamadı. Sınavda servisin GetCapabilities içeriğine göre tüm katmanları ekle."
+    "Sorudaki trk_hgk_idari_sinir_wms servisi boş: GetCapabilities yanıtında hiç katman yok (2 Aralık 2026 kontrolü). ArcGIS'te hiçbir şey görünmemesinin sebebi bu, kullanıcı hatası değil.", "Pratik için aynı Bakanlık sunucusundaki çalışan İzmir-Manisa Çevre Düzeni Planı WMS adresi eklendi; katmanların görüntü verdiği test edildi."
   ]
 },
 {

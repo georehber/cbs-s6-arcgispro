@@ -141,7 +141,7 @@ function soruSayfasi(n){
   document.body.innerHTML = `${sideList(n)}<div class="app"><div class="main-col">${header(q)}
   <main>
     <section class="pane" data-p="soru"><div class="cols">
-      <div><div class="title">Soru</div><div class="group pad"><div class="soru-metni">${esc(q.soru)}</div></div></div>
+      <div><div class="title">Soru</div><div class="group pad"><div class="soru-metni">${esc(q.soru)}</div></div>${q.ek ? EK[q.n]() : ""}</div>
       <div><div class="title">Veri</div>
       <div class="group">${dosya}
         <a class="li" href="indir/${q.klasor}.zip" download><span class="m"><b style="color:var(--blue)">Klasörü indir (zip)</b><small>${esc(q.klasor)}.zip</small></span><span class="arr">›</span></a>
@@ -358,9 +358,16 @@ WIRE[1] = () => {
   draw("i");
 };
 
+const EK = {};
+EK[2] = () => `<div class="box warn"><b class="bt">Sorudaki servis şu an boş</b>
+  <p>Yukarıdaki trk_hgk_idari_sinir_wms adresi yanıt veriyor ama içinde hiç katman yok (GetCapabilities ile 2 Aralık 2026'da kontrol edildi). ArcGIS'te hiçbir şey görünmemesi bundan; senin ayarlarınla ilgili değil.</p>
+  <p>Pratik için aynı sunucudaki çalışan İzmir-Manisa Çevre Düzeni Planı servisini kullan:</p>
+  ${copyBtn("https://tucbs-public-api.csb.gov.tr/csb_cdp_im_wms")}
+  <p style="margin-top:6px"><a href="https://tucbs-public-api.csb.gov.tr/csb_cdp_im_wms?service=WMS&request=GetCapabilities" target="_blank" rel="noopener" style="color:var(--blue)">Katman listesini tarayıcıda gör (GetCapabilities)</a></p></div>`;
+
 CEVAP[2] = () => `<div class="group pad" style="display:flex;flex-direction:column;gap:8px">
     <b>Sabit sayısal cevap yok.</b>
-    <p>cevap.jpg'de servisin tüm alt katmanları (il / ilçe sınırları vb.) açık ve Türkiye'nin tamamı kadrajda olmalı.</p>
+    <p>cevap.jpg'de servisin tüm alt katmanları açık ve servisin kapsadığı alanın tamamı kadrajda olmalı. İzmir-Manisa servisiyle pratik yapıyorsan kadraj İzmir ve Manisa'yı kapsamalı.</p>
     <p>Gri ya da boş görünen katman varsa ölçek aralığını kontrol et; katman o ölçekte çizilmiyordur.</p></div>
   <div class="box warn"><b class="bt">Sık hatalar</b><ul>
     <li>Sadece bir alt katmanı eklemek (servis düğümünü değil).</li>
