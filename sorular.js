@@ -101,15 +101,16 @@ b) Hata sayısını ve çakışan ilçe çiftlerini cevap.txt dosyasına yazın�
 İpucu: Topology için Standard/Advanced lisans gerekir. Basic lisansla da çözülebilir.`,
   adimlar: [
     {t: "Katmanı aç", s: "<b>ilceler.shp</b> ekle. Koordinat sistemi TUREF TM27 (metre), 30 kayıt."},
-    {t: "Basic lisans: Intersect", s: "Analysis > <b>Intersect</b>. Input Features'a <b>sadece ilceler</b> katmanını ver.", h: "Tek girdi verilince araç aynı katmandaki poligonların çakışan kısımlarını üretir. 4 çakışma alanı çıkmalı (sürüme göre aynı alan iki kez yazılırsa 8 kayıt = 4 çakışma).", uyari: "Çakışmalar 12-16 ha, yani çok küçük. Sonucu görmek için katmanı kırmızı yap ve yakınlaş."},
-    {t: "Çiftleri bul", s: "Her çakışma poligonuna Explore ile tıkla ya da Select By Location (Input: ilceler, Relationship: <b>Contains</b>, Selecting: Intersect çıktısı) ile 8 ilçeyi seç.", h: "Contains kullan: Intersect seçersen çakışmaya kenardan değen komşular da seçilir."},
+    {t: "Yöntem 1: Count Overlapping Features", s: "Analysis > Tools > <b>Count Overlapping Features</b> (Basic lisansta var).", kv: [["Input Features", "ilceler"], ["Output Feature Class", "ilceler_cakisma"], ["Minimum Overlap Count", "2"], ["Output Overlap Table", "ilceler_cakisma_tablo"]], h: "Çıktıda 4 poligon olmalı, hepsinde COUNT_ = 2. Overlap tablosunda her çakışma için 2 satır var: ORIG_OID hangi ilçelerin çakıştığını söyler.", uyari: "Çakışmalar 12-16 ha, yani çok küçük. Çıktıyı kırmızı yap, sağ tık > Zoom To Layer ile tek tek bak."},
+    {t: "İlçe adlarını bul", s: "Select By Location: Input Features <b>ilceler</b>, Relationship <b>Contains</b>, Selecting Features <b>ilceler_cakisma</b>. 8 ilçe seçilmeli. Çiftleri haritada çakışma alanına tıklayarak eşleştir.", h: "Contains kullan: Intersect seçersen çakışmaya kenardan değen komşular da seçilir."},
+    {t: "Yöntem 2: İki girdili Intersect", s: "Önce kopya al: ilceler'e sağ tık > Data > <b>Export Features</b> > ilceler_kopya. Sonra Analysis > <b>Intersect</b>, Input Features'a <b>ilceler</b> ve <b>ilceler_kopya</b> (iki satır). Çıktı tablosunda Select By Attributes:", kopya: ["ilce_adi <> ilce_adi_1"], h: "Çıktıda iki ad alanı yan yana gelir (ikincisi genelde ilce_adi_1 olur, tabloda adını kontrol et). Adı farklı olan 8 satır kalır: her çakışma iki kez yazılır (A-B ve B-A), yani 4 çakışma.", uyari: "Input Features'a ilceler'i tek başına verme. Tek girdide ArcGIS çakışmaları üretmeyebilir; Esri belgesi bu durumu tanımlamıyor."},
     {t: "Standard / Advanced: Topology", s: "File geodatabase > Feature Dataset (EPSG:5253) > ilceler'i içe aktar > New Topology > kural <b>Must Not Overlap (Area)</b> > Validate > <b>Error Inspector</b>.", h: "Error Inspector 4 hata göstermeli."},
     {t: "cevap.txt yaz", s: "Not defterinde aşağıdaki gibi kaydet:", kopya: ["Hata sayısı: 4\nBergama - Kınık\nBornova - Kemalpaşa\nSeferihisar - Urla\nTire - Ödemiş"]}
   ],
-  kontrol: {soru: "Kaç çakışma (hata) buldun?", tip: "sayi", dogru: [4], ok: "Doğru: 4 çakışma.", yanlis: "Beklenen 4. 8 bulduysan aynı çakışmayı iki kez saymış olabilirsin."},
+  kontrol: {soru: "Kaç çakışma (hata) buldun?", tip: "sayi", dogru: [4], ok: "Doğru: 4 çakışma.", yanlis: "Beklenen 4. 8 bulduysan iki girdili Intersect her çakışmayı iki kez (A-B, B-A) yazdığı içindir; 8 / 2 = 4."},
   duzeltme: [
     "Anahtar doğrulandı: 4 çakışma çifti ve alanları (15.4, 14.2, 12.5, 14.7 ha) bağımsız hesapla aynı.",
-    "Düzeltme: \"Intersect 4 poligon çıkmalı\" kesin değil; ArcGIS sürümüne göre tek girdili Intersect aynı çakışmayı iki kez yazabilir. Sayılan şey kayıt değil çakışma alanıdır.",
+    "Düzeltme: tek girdili Intersect (Input Features'ta sadece ilceler) güvenilir değil; ArcGIS Pro'da denendiğinde çakışma gelmedi ve Esri belgesi tek girdi davranışını tanımlamıyor. Yerine Basic lisansta çalışan Count Overlapping Features (Minimum Overlap Count = 2) ve iki girdili Intersect (ilceler + kopyası, ilce_adi <> ilce_adi_1) eklendi. İkinci yöntem Python ile denendi: 8 satır = 4 çakışma.",
     "Eklendi: çakışan ilçeleri seçmek için Contains ilişkisi (Intersect seçilirse fazla ilçe gelir) ve hazır cevap.txt metni."
   ]
 },
