@@ -3,7 +3,7 @@
    Ilerleme kaydedilmez: yenileyince ya da kapatinca her sey bastan baslar. Sadece tema saklanir. */
 (function(){
 "use strict";
-const V = "31";
+const V = "32";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const low = s => String(s ?? "").toLocaleLowerCase("tr").trim();
@@ -233,6 +233,8 @@ function testOzeti(T){
     <div class="group">
       <a class="li" href="${T.indir}${T.tumZip.dosya}" download><span class="m"><b style="color:var(--blue)">Tüm deneme verisini indir (zip, ${esc(T.tumZip.boyut)})</b><small>${esc(T.tumZip.dosya)}</small></span><span class="arr">›</span></a>
     </div>
+    ${T.kaynaklar ? `<div class="title">Veri kaynakları</div><div class="group">${T.kaynaklar.map(([ad, ne, lis, url]) => `<a class="li" href="${esc(url)}" target="_blank" rel="noopener"><span class="m"><b>${esc(ad)}</b><small>${esc(ne)} · Lisans: ${esc(lis)}</small></span><span class="arr">›</span></a>`).join("")}</div>
+    <div class="hint">Veriler eğitim amacıyla kesilip sadeleştirildi; özgün kaynaklara atıf yukarıdadır.</div>` : ""}
     <div class="hint">Doğru / yanlış durumu Cevap sekmesindeki kontrolden gelir. Sayfayı yenileyince ya da kapatınca her şey baştan başlar.</div>
   </main></div>${altBilgi()}`;
 

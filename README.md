@@ -17,4 +17,17 @@ Site: https://georehber.com/cbs-s6-arcgispro/
 - Test 1 verisi: [indir/CBS_S6_ArcGISPro_deneme_veri.zip](indir/CBS_S6_ArcGISPro_deneme_veri.zip), soru soru zipler `indir/` klasöründe
 - Test 2 verisi: [indir/test2/CBS_S6_ArcGISPro_deneme2_veri.zip](indir/test2/CBS_S6_ArcGISPro_deneme2_veri.zip), soru soru zipler `indir/test2/` klasöründe
 
-Açılmış dosyalar `veri/` klasöründe de duruyor. Test 2 verileri açık kaynaklıdır: OpenStreetMap, geoBoundaries, Copernicus DEM GLO-30, TÜİK ADNKS 2025, ÇŞB hasar tespit (16 Şubat 2023).
+Açılmış dosyalar `veri/` klasöründe de duruyor.
+
+## Veri kaynakları
+
+Tüm veriler açık kaynaklardan eğitim amacıyla kesilip sadeleştirildi.
+
+- OpenStreetMap (ODbL 1.0), © OpenStreetMap katkıda bulunanlar
+- geoBoundaries gbOpen TUR ADM1 (CC BY-SA 2.0) ve ADM2 (ODbL 1.0)
+- GEM Global Active Faults Database (CC BY-SA 4.0)
+- Natural Earth 10m (kamu malı)
+- Copernicus DEM GLO-30: © DLR e.V. 2010-2014 ve © Airbus Defence and Space GmbH 2014-2018, Avrupa Birliği ve ESA tarafından COPERNICUS kapsamında sağlanmıştır
+- GEBCO Grid WMS, GEBCO Compilation Group
+- TÜİK ADNKS 2023 ve 2025
+- ÇŞB hasar tespit açıklaması, 16 Şubat 2023

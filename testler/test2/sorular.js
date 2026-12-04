@@ -6,6 +6,14 @@ window.TESTLER_VERI.test2 = {
 kok: "veri/CBS_S6_ArcGISPro_deneme2_veri/",
 indir: "indir/test2/",
 tumZip: {dosya: "CBS_S6_ArcGISPro_deneme2_veri.zip", boyut: "12 MB"},
+kaynaklar: [
+  ["OpenStreetMap", "Eczaneler, okullar, arazi kullanımı, sanayi alanları, yollar, akarsular, yerleşimler · © OpenStreetMap katkıda bulunanlar", "ODbL 1.0", "https://www.openstreetmap.org/copyright"],
+  ["geoBoundaries gbOpen TUR ADM1 / ADM2", "İl ve ilçe sınırları (OpenStreetMap tabanlı)", "CC BY-SA 2.0 / ODbL 1.0", "https://www.geoboundaries.org"],
+  ["Copernicus DEM GLO-30", "Yükseklik, eğim sınıfları ve eş yükselti eğrileri bu veriden türetildi · © DLR e.V. 2010-2014 ve © Airbus Defence and Space GmbH 2014-2018, Avrupa Birliği ve ESA tarafından COPERNICUS kapsamında sağlanmıştır", "Copernicus DEM lisansı (ücretsiz, atıf zorunlu)", "https://dataspace.copernicus.eu"],
+  ["GEBCO Grid (WMS)", "Soru 2'deki yükseklik / derinlik servisi · GEBCO Compilation Group", "GEBCO kullanım koşulları (ücretsiz, atıf zorunlu)", "https://www.gebco.net"],
+  ["TÜİK ADNKS 2025", "İlçe nüfusları", "TÜİK açık istatistik", "https://data.tuik.gov.tr"],
+  ["ÇŞB hasar tespit, 16 Şubat 2023", "Depremden etkilenen illerde bina hasar sayıları (Bakanlık açıklaması)", "Kamu açıklaması", "https://www.csb.gov.tr"]
+],
 sinav: {ad: "CBS Uzmanı (Seviye 6) ArcGIS Pro Uygulama Denemesi 2", dk: 150, gecme: 8},
 sorular: [
 {

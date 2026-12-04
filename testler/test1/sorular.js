@@ -6,6 +6,12 @@ window.TESTLER_VERI.test1 = {
 kok: "veri/CBS_S6_ArcGISPro_deneme_veri/",
 indir: "indir/",
 tumZip: {dosya: "CBS_S6_ArcGISPro_deneme_veri.zip", boyut: "14 MB"},
+kaynaklar: [
+  ["geoBoundaries gbOpen TUR ADM1 / ADM2", "İl ve ilçe sınırları (OpenStreetMap tabanlı)", "CC BY-SA 2.0 / ODbL 1.0", "https://www.geoboundaries.org"],
+  ["GEM Global Active Faults Database", "Diri faylar", "CC BY-SA 4.0", "https://github.com/GEMScienceTools/gem-global-active-faults"],
+  ["Natural Earth 10m", "Yollar ve yerleşim yerleri", "Kamu malı", "https://www.naturalearthdata.com"],
+  ["TÜİK ADNKS 2023 ve 2025", "İl nüfusları", "TÜİK açık istatistik", "https://data.tuik.gov.tr"]
+],
 sinav: {ad: "CBS Uzmanı (Seviye 6) ArcGIS Pro Uygulama Denemesi", dk: 150, gecme: 8},
 sorular: [
 {
