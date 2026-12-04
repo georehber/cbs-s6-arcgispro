@@ -1,0 +1,8 @@
+/* Test listesi. Yeni test: testler/testN/ altina sorular.js (+ istege bagli geo.js, cevap.js) koy ve buraya bir satir ekle. */
+window.TESTLER = [
+  {
+    id: "test1", ad: "Test 1", baslik: "ArcGIS Pro Uygulama Denemesi",
+    aciklama: "10 soru · 150 dakika · vektör analizi, WMS, tematik harita, topoloji, metadata, NDVI, pafta",
+    dosyalar: ["testler/test1/sorular.js", "testler/test1/geo.js", "testler/test1/cevap.js"]
+  }
+];
