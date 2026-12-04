@@ -3,7 +3,7 @@
    Ilerleme kaydedilmez: yenileyince ya da kapatinca her sey bastan baslar. Sadece tema saklanir. */
 (function(){
 "use strict";
-const V = "32";
+const V = "33";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const low = s => String(s ?? "").toLocaleLowerCase("tr").trim();

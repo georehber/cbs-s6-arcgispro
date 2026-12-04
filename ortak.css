@@ -246,7 +246,7 @@ tr.bad td{background:var(--redbg)}
 
 /* Harita */
 .map{position:relative;background:var(--map-sea);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
-.map svg{display:block;width:100%;height:auto}
+.map svg{display:block;width:100%;height:auto;max-height:540px}
 .map .land{fill:var(--map-land);stroke:var(--map-edge);stroke-width:.8}
 .map .tip{position:absolute;pointer-events:none;background:rgba(20,28,45,.92);color:#fff;font-size:12px;font-weight:600;padding:5px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-130%);opacity:0;transition:opacity .1s}
 .map .tip.on{opacity:1}
