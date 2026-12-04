@@ -5,6 +5,7 @@ window.TESTLER_VERI = window.TESTLER_VERI || {};
 window.TESTLER_VERI.test1 = {
 kok: "veri/CBS_S6_ArcGISPro_deneme_veri/",
 indir: "indir/",
+tumZip: {dosya: "CBS_S6_ArcGISPro_deneme_veri.zip", boyut: "14 MB"},
 sinav: {ad: "CBS Uzmanı (Seviye 6) ArcGIS Pro Uygulama Denemesi", dk: 150, gecme: 8},
 sorular: [
 {

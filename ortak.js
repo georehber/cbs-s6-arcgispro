@@ -3,7 +3,7 @@
    Ilerleme kaydedilmez: yenileyince ya da kapatinca her sey bastan baslar. Sadece tema saklanir. */
 (function(){
 "use strict";
-const V = "28";
+const V = "31";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const low = s => String(s ?? "").toLocaleLowerCase("tr").trim();
@@ -231,7 +231,7 @@ function testOzeti(T){
     <div class="group" id="qList"></div>
     <div class="title">Veri</div>
     <div class="group">
-      <a class="li" href="${T.indir}CBS_S6_ArcGISPro_deneme_veri.zip" download><span class="m"><b style="color:var(--blue)">Tüm deneme verisini indir (zip, 14 MB)</b><small>CBS_S6_ArcGISPro_deneme_veri.zip</small></span><span class="arr">›</span></a>
+      <a class="li" href="${T.indir}${T.tumZip.dosya}" download><span class="m"><b style="color:var(--blue)">Tüm deneme verisini indir (zip, ${esc(T.tumZip.boyut)})</b><small>${esc(T.tumZip.dosya)}</small></span><span class="arr">›</span></a>
     </div>
     <div class="hint">Doğru / yanlış durumu Cevap sekmesindeki kontrolden gelir. Sayfayı yenileyince ya da kapatınca her şey baştan başlar.</div>
   </main></div>${altBilgi()}`;
