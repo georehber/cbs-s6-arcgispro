@@ -3,7 +3,7 @@
    Ilerleme kaydedilmez: yenileyince ya da kapatinca her sey bastan baslar. Sadece tema saklanir. */
 (function(){
 "use strict";
-const V = "22";
+const V = "27";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const low = s => String(s ?? "").toLocaleLowerCase("tr").trim();
@@ -41,6 +41,15 @@ document.addEventListener("click", e => {
   temaUygula(b.dataset.tema);
   document.querySelectorAll("[data-tema]").forEach(x => x.classList.toggle("on", x.dataset.tema === b.dataset.tema));
 });
+
+/* ---------- Test menusu ---------- */
+document.addEventListener("click", e => {
+  const btn = e.target.closest("#tmBtn"), list = $("tmList");
+  if(!list) return;
+  if(btn){ list.hidden = !list.hidden; btn.setAttribute("aria-expanded", String(!list.hidden)); return; }
+  if(!e.target.closest("#tmList") || e.target.closest("a")){ list.hidden = true; const b = $("tmBtn"); if(b) b.setAttribute("aria-expanded", "false"); }
+});
+document.addEventListener("keydown", e => { if(e.key === "Escape" && $("tmList")) $("tmList").hidden = true; });
 
 /* ---------- Kopyalama / bildirim ---------- */
 function copySync(text){
@@ -149,7 +158,11 @@ function ustNav(T, cur){
     return `<a class="st-${d}${q.n === cur ? " cur" : ""}" href="#/${T.id}/${q.n}" title="Soru ${q.n}: ${esc(q.ad)}">${q.n}</a>`;
   }).join("") : "";
   return `<nav class="topnav"><div class="in">
-    <a class="brand" href="${T ? "#/" + T.id : "#/"}"><b>${T ? esc(T.kayit.ad) : "CBS S6"}</b><span>${T ? "CBS Uzmanı Seviye 6" : "Çalışma sitesi"}</span></a>
+    <div class="tmenu"><button class="brand" id="tmBtn" aria-haspopup="true" aria-expanded="false" title="Test değiştir"><b>${T ? esc(T.kayit.ad) : "CBS S6"} <i class="car">▾</i></b><span>${T ? "Test değiştir" : "Çalışma sitesi"}</span></button>
+      <div class="tmlist" id="tmList" hidden>
+        <a href="#/"><b>Tüm testler</b><small>Test seçim ekranı</small></a>
+        ${(window.TESTLER || []).map(t => `<a href="#/${t.id}"${T && T.id === t.id ? ' class="on"' : ""}><b>${esc(t.ad)}</b><small>${esc(t.baslik)}</small></a>`).join("")}
+      </div></div>
     ${T ? `<div class="qnav">${sorular}</div>` : `<span class="navsp"></span>`}
     ${T ? `<span class="navtimer" id="navTimer" hidden></span>` : ""}
     ${temaSecici()}
@@ -219,8 +232,6 @@ function testOzeti(T){
     <div class="title">Veri</div>
     <div class="group">
       <a class="li" href="${T.indir}CBS_S6_ArcGISPro_deneme_veri.zip" download><span class="m"><b style="color:var(--blue)">Tüm deneme verisini indir (zip, 14 MB)</b><small>CBS_S6_ArcGISPro_deneme_veri.zip</small></span><span class="arr">›</span></a>
-      <a class="li" href="${T.indir}CBS_S6_cevap_anahtari.zip" download><span class="m"><b style="color:var(--blue)">Cevap anahtarını indir (zip)</b><small>CBS_S6_cevap_anahtari.zip</small></span><span class="arr">›</span></a>
-      <a class="li" href="${T.kok}BENI_OKU.txt"><span class="m"><b style="color:var(--blue)">BENI_OKU.txt</b><small>Veri kaynakları ve kurallar</small></span><span class="arr">›</span></a>
     </div>
     <div class="hint">Doğru / yanlış durumu Cevap sekmesindeki kontrolden gelir. Sayfayı yenileyince ya da kapatınca her şey baştan başlar.</div>
   </main></div>${altBilgi()}`;
@@ -276,7 +287,7 @@ function soruSayfasi(T, n){
   const prev = T.sorular.find(x => x.n === n - 1), next = T.sorular.find(x => x.n === n + 1);
   const dosya = q.dosyalar.length
     ? q.dosyalar.map(d => `<div class="li"><span class="n" style="font-size:10px">${esc(d.split(".").pop().toUpperCase())}</span><span class="m"><b>${esc(d)}</b></span></div>`).join("")
-    : `<div class="li"><span class="m"><small>Bu soru için hazır veri dosyası yok.</small></span></div>`;
+    : `<div class="li"><span class="m"><small>${esc(q.veriNot || "Bu soru için veri dosyası yok.")}</small></span></div>`;
   const tabBtns = () => SEKMELER.map(([k, ad], i) => `<button class="tab" data-go="${k}">${IC[k]}<span>${ad}</span></button>`).join("");
 
   document.body.innerHTML = `${ustNav(T, n)}<div class="app">
@@ -297,7 +308,7 @@ function soruSayfasi(T, n){
       ${q.ek && CV.EK && CV.EK[q.n] ? CV.EK[q.n]() : ""}
       <div class="title">Veri</div>
       <div class="group">${dosya}
-        <a class="li" href="${T.indir}${q.klasor}.zip" download><span class="m"><b style="color:var(--blue)">Klasörü indir (zip)</b><small>${esc(q.klasor)}.zip</small></span><span class="arr">›</span></a>
+        ${q.klasor ? `<a class="li" href="${T.indir}${q.klasor}.zip" download><span class="m"><b style="color:var(--blue)">Klasörü indir (zip)</b><small>${esc(q.klasor)}.zip</small></span><span class="arr">›</span></a>` : ""}
       </div>
       <div class="box info"><b class="bt">Hedef</b><p>${q.dk} dakika · ${q.kritik ? "Kritik soru: yanlış olursa sınav geçilemez." : "Kritik değil."}${Y.length > 1 ? ` · ${Y.length} farklı çözüm yöntemi var.` : ""}</p></div>
       <div class="btns"><button class="btn blue wide-m" data-goto="cevap">Çözdüm, cevabımı gir →</button><button class="btn line wide-m" data-goto="cozum">Çözüme bak</button></div>

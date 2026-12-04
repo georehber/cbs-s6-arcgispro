@@ -1,9 +1,0 @@
-SORU 7 - Öznitelik + konum ile birleşik sorgu (BY.6 - KRİTİK ADIM)
-
-yerlesimler.shp ve yollar.shp dosyalarını açınız.
-Ana yollara (yol_tipi = 'Ana yol') 15 km mesafe içinde bulunan ve nüfusu
-500.000'den büyük olan yerleşimleri seçerek cevap.shp adıyla kaydediniz.
-
-Süre hedefi: 15 dakika
-Koordinat sistemi: WGS 1984 (derece) - mesafeyi metre/kilometre olarak giriniz.
-Veri: Natural Earth 10m roads + populated places (Türkiye'ye kırpılmış)

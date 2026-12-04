@@ -8,7 +8,7 @@ const {$, esc, fmtN, fmtD, copyBtn, sortTable} = C;
 const TRW = G.tr.w, TRH = G.tr.h, K = Math.cos(39 * Math.PI / 180), SX = TRW / ((45 - 25.5) * K);
 const pxy = (lon, lat) => [(lon - 25.5) * K * SX, (42.2 - lat) * SX];
 const ilBase = (fill) => G.il.map(p => `<path class="land" d="${p.d}"${fill ? ` data-tip="${esc(p.ad)}"` : ""}/>`).join("");
-const CEVAP = {}, WIRE = {};
+const CEVAP = {}, WIRE = {}, EK = {};
 
 CEVAP[1] = () => {
   const s1 = G.s1;
@@ -43,17 +43,9 @@ WIRE[1] = () => {
   draw("i");
 };
 
-const EK = {};
-EK[2] = () => `<div class="box warn"><b class="bt">Sorudaki servis şu an boş</b>
-  <p>Yukarıdaki trk_hgk_idari_sinir_wms adresi yanıt veriyor ama içinde hiç katman yok (GetCapabilities ile 2 Aralık 2026'da kontrol edildi). ArcGIS'te hiçbir şey görünmemesi bundan; senin ayarlarınla ilgili değil.</p>
-  <p>Pratik için aynı sunucudaki çalışan İzmir-Manisa Çevre Düzeni Planı servisini kullan:</p>
-  ${copyBtn("https://tucbs-public-api.csb.gov.tr/csb_cdp_im_wms")}
-  <p style="margin-top:6px"><a href="https://tucbs-public-api.csb.gov.tr/csb_cdp_im_wms?service=WMS&request=GetCapabilities" target="_blank" rel="noopener" style="color:var(--blue)">Katman listesini tarayıcıda gör (GetCapabilities)</a></p></div>`;
-
 CEVAP[2] = () => `<div class="group pad" style="display:flex;flex-direction:column;gap:8px">
     <b>Sabit sayısal cevap yok.</b>
-    <p>cevap.jpg'de servisin tüm alt katmanları açık ve servisin kapsadığı alanın tamamı kadrajda olmalı. İzmir-Manisa servisiyle pratik yapıyorsan kadraj İzmir ve Manisa'yı kapsamalı.</p>
-    <p>Gri ya da boş görünen katman varsa ölçek aralığını kontrol et; katman o ölçekte çizilmiyordur.</p></div>
+    <p>cevap.jpg'de servisin tüm alt katmanları açık ve servisin kapsadığı alanın tamamı kadrajda olmalı: kadraj İzmir ve Manisa'yı kapsamalı.</p></div>
   <div class="box warn"><b class="bt">Sık hatalar</b><ul>
     <li>Sadece bir alt katmanı eklemek (servis düğümünü değil).</li>
     <li>Ekran görüntüsünde ArcGIS arayüzünün haritayı kesmesi; Export Map daha temiz sonuç verir.</li>
@@ -157,13 +149,10 @@ CEVAP[8] = () => `<div class="group pad" style="display:flex;flex-direction:colu
   <div class="tbl-wrap" style="max-height:none"><table><tr><th>Yüzey</th><th>Beklenen NDVI</th></tr>
     <tr><td>Su</td><td>Negatif</td></tr><tr><td>Çıplak toprak / şehir</td><td>~0 - 0,2</td></tr><tr><td>Mayıs ayında tarla / orman</td><td>0,4 - 0,8</td></tr></table></div>
   <div class="box warn"><b class="bt">Hata belirtileri</b><ul>
-    <li>Değerler sadece 0 ve 1: Float unutulmuş (tam sayı bölmesi).</li>
-    <li>Değerler 0 - 200 arası: NDVI raster fonksiyonunda "Scientific Output" kapalı.</li>
-    <li>Bitki örtüsü bile 0,3'ün altında: +1000 ofset çıkarılmamış olabilir.</li>
     <li>Sentinel-2 ile sonuç 100 km²'den büyük: 10 x 10 km kutuda bu imkansız; hücre boyutunu ve birimi kontrol et.</li>
     <li>Sonuç milyonlarca km²: Count (hücre sayısı) km²'ye çevrilmemiş.</li>
     <li>Landsat 8 / 9'da B8 kullanılmış: B8 pankromatik, yakın kızılötesi B5.</li>
-    <li>Landsat'ta 0,3'ten küçük alan beklenenden çok büyük: sahne kenarındaki 0 değerli dolgu NoData yapılmamış.</li></ul></div>
+</ul></div>
   ${ndviCalc("2")}`;
 WIRE[8] = () => wireNdvi("2");
 function ndviCalc(sfx = ""){

@@ -38,24 +38,22 @@ Koordinat sistemi: WGS 1984 (EPSG:4326) - derece cinsinden!`,
   ]
 },
 {
-  n: 2, ad: "WMS servisinden katman ekleme", by: "BY.8", kritik: true, dk: 10, klasor: "soru02_wms",
+  n: 2, ad: "WMS servisinden katman ekleme", by: "BY.8", kritik: true, dk: 10, klasor: null,
   dosyalar: [],
-  ek: true,
   soru: `Kullanmayı tercih ettiğiniz CBS yazılımında aşağıdaki OGC WMS servisi içerisinde yer alan tüm katmanları haritaya ekleyiniz.
 
-  https://tucbs-public-api.csb.gov.tr/trk_hgk_idari_sinir_wms
+  https://tucbs-public-api.csb.gov.tr/csb_cdp_im_wms
 
 Servis katmanlarını haritaya ekledikten sonra tüm veri ekranda gözükecek şekilde ekran görüntüsünü alarak cevap.jpg adıyla kaydediniz.
 
 Not: Bu soru için veri dosyası yoktur; internet bağlantısı gerekir.`,
   adimlar: [
-    {t: "WMS bağlantısı oluştur", s: "Insert sekmesi > Connections > Server > <b>New WMS Server</b>. Server URL alanına adresi yapıştır. Sorudaki adres şu an boş olduğu için pratikte alttaki İzmir-Manisa adresini kullan.", kopya: ["https://tucbs-public-api.csb.gov.tr/csb_cdp_im_wms", "https://tucbs-public-api.csb.gov.tr/trk_hgk_idari_sinir_wms"], h: "İlki çalışan İzmir-Manisa Çevre Düzeni Planı servisi, ikincisi sorudaki (boş) adres. Sınavda soruda hangi adres verilirse onu yapıştır.", uyari: "Server URL alanına adresi soru işareti ve parametre olmadan yapıştır; GetCapabilities isteğini ArcGIS kendisi ekler."},
+    {t: "WMS bağlantısı oluştur", s: "Insert sekmesi > Connections > Server > <b>New WMS Server</b>. Server URL alanına sorudaki adresi yapıştır.", kopya: ["https://tucbs-public-api.csb.gov.tr/csb_cdp_im_wms"], h: "Bu adres İzmir-Manisa Çevre Düzeni Planı servisidir. Sınavda soruda hangi adres verilirse onu yapıştır.", uyari: "Server URL alanına adresi soru işareti ve parametre olmadan yapıştır; GetCapabilities isteğini ArcGIS kendisi ekler."},
     {t: "Tüm katmanları ekle", s: "Catalog paneli > Servers > oluşan .wms bağlantısını aç. En üstteki servis düğümünü haritaya sürükle.", h: "Üst düğümü eklemek tüm alt katmanları tek seferde getirir. İzmir-Manisa servisinde PLAN grubu altında Alansal, Çizgisel ve Noktasal Kararlar ile Sınırlar alt grupları, toplam 30'dan fazla katman var.", uyari: "Contents panelinde tüm alt katmanların kutucuğu işaretli olmalı."},
-    {t: "Görünürlüğü kontrol et", s: "Gri görünen katman varsa ölçek aralığı dışındasın. Servis katmanına sağ tık > <b>Zoom To Layer</b>, sonra ölçeği 1:1.000.000 civarına getir.", h: "İzmir-Manisa servisindeki bazı katmanlar (örneğin Diğer Arazi Kullanım Alanları, Enerji - Sulama, Özel Kanunlara Tabi Alanlar) sadece 1:2.834.821'den daha yakın ölçekte çizilir. Çok uzaktan bakınca boş görünür."},
     {t: "Görüntüyü kaydet", s: "Servisin kapsadığı alanın tamamı kadrajdayken Share > <b>Export Map</b> > File type JPEG > <b>cevap.jpg</b>", h: "Alternatif: Win + Shift + S ile ekran görüntüsü al ve JPG olarak kaydet."}
   ],
   gorsel: true,
-  liste: ["WMS bağlantısı hatasız açıldı", "Servisin tüm alt katmanları haritada ve işaretli", "Gri (çizilmeyen) katman kalmadı", "Servisin kapsadığı alanın tamamı kadrajda", "Dosya adı cevap.jpg ve JPG formatında"]
+  liste: ["WMS bağlantısı hatasız açıldı", "Servisin tüm alt katmanları haritada ve işaretli", "Servisin kapsadığı alanın tamamı kadrajda", "Dosya adı cevap.jpg ve JPG formatında"]
 },
 {
   n: 3, ad: "Nüfus değişim endeksi tematik haritası", by: "BY.4 + BY.10", kritik: true, dk: 15, klasor: "soru03_tematik",
@@ -67,7 +65,7 @@ Veri:
 - nufus_2025: TÜİK ADNKS 2025 (81 il toplamı 86.092.168)
 - Sınırlar: geoBoundaries gbOpen TUR ADM1 - WGS84 (EPSG:4326)`,
   once: [
-    {t: "Katmanı aç, tabloyu incele", s: "<b>istatistik.shp</b> ekle, öznitelik tablosunu aç.", uyari: "Tabloda zaten boş bir \"endekd\" alanı var (harf hatalı tuzak alan). Onu kullanma; adı tam \"endeks\" olan yeni alan aç."}
+    {t: "Katmanı aç, tabloyu incele", s: "<b>istatistik.shp</b> ekle, öznitelik tablosunu aç.", h: "Tabloda il_kodu, il_adi, nufus_2023 ve nufus_2025 alanları var; 81 il."}
   ],
   yontemler: [
     {ad: "Add Field + Calculate Field", not: "Önce alanı açar, sonra hesaplar. En bilinen yol.", adimlar: [
@@ -75,7 +73,7 @@ Veri:
       {t: "Endeksi hesapla", s: "endeks sütununa sağ tık > <b>Calculate Field</b> (Python 3):", kopya: ["!nufus_2025! / !nufus_2023! * 100"], h: "Kontrol: İstanbul 100.63, Hatay 102.13, Malatya 101.77. Okuma: 100 nüfus değişmemiş, 100 üstü artmış, 100 altı azalmış demek. 100 ile çarpmak 1.0063 gibi oranı 100.63 gibi endekse çevirir; sınıflama aynı kalır."}
     ]},
     {ad: "Calculate Field aracı (tek adım)", not: "Alan açma ve hesaplamayı tek araçta yapar.", adimlar: [
-      {t: "Calculate Field ile yeni alan", s: "Data Management > <b>Calculate Field</b> aracını aç. Field Name kutusuna tabloda olmayan bir ad yazınca araç alanı kendisi ekler.", kv: [["Input Table", "istatistik"], ["Field Name (Existing or New)", "endeks"], ["Field Type", "Double"], ["Expression Type", "Python 3"]], kopya: ["!nufus_2025! / !nufus_2023! * 100"], h: "Kontrol: İstanbul 100.63, Hatay 102.13, Malatya 101.77.", uyari: "Listeden tuzak alan \"endekd\"i seçme; adı elle \"endeks\" yaz ve Field Type'ı Double yap."}
+      {t: "Calculate Field ile yeni alan", s: "Data Management > <b>Calculate Field</b> aracını aç. Field Name kutusuna tabloda olmayan bir ad yazınca araç alanı kendisi ekler.", kv: [["Input Table", "istatistik"], ["Field Name (Existing or New)", "endeks"], ["Field Type", "Double"], ["Expression Type", "Python 3"]], kopya: ["!nufus_2025! / !nufus_2023! * 100"], h: "Kontrol: İstanbul 100.63, Hatay 102.13, Malatya 101.77.", uyari: "Field Type'ı Double yap; Long / Short seçersen değerler tam sayıya yuvarlanır."}
     ]}
   ],
   sonra: [
@@ -124,22 +122,20 @@ b) Noktaları WGS 1984 (EPSG:4326) coğrafi koordinat sistemine dönüştürerek
   soru: `ilceler.shp dosyası İzmir'in 30 ilçesini içermektedir (TUREF / TM27, EPSG:5253). Sayısallaştırma sırasında bazı ilçe poligonları komşu ilçenin içine taşmıştır.
 
 a) Birbiriyle çakışan (overlap) ilçe poligonlarını tespit ediniz.
-b) Hata sayısını ve çakışan ilçe çiftlerini cevap.txt dosyasına yazınız.
-
-İpucu: Topology için Standard/Advanced lisans gerekir. Basic lisansla da çözülebilir.`,
+b) Hata sayısını ve çakışan ilçe çiftlerini cevap.txt dosyasına yazınız.`,
   once: [
     {t: "Katmanı aç", s: "<b>ilceler.shp</b> ekle. Koordinat sistemi TUREF TM27 (metre), 30 kayıt."}
   ],
   yontemler: [
-    {ad: "Count Overlapping Features", not: "Basic lisansta çalışır; çakışma alanlarını ayrı poligon olarak verir.", adimlar: [
-      {t: "Count Overlapping Features", s: "Analysis > Tools > <b>Count Overlapping Features</b> (Basic lisansta var).", kv: [["Input Features", "ilceler"], ["Output Feature Class", "ilceler_cakisma"], ["Minimum Overlap Count", "2"], ["Output Overlap Table", "ilceler_cakisma_tablo"]], h: "Çıktıda 4 poligon olmalı, hepsinde COUNT_ = 2. Overlap tablosunda her çakışma için 2 satır var: ORIG_OID hangi ilçelerin çakıştığını söyler.", uyari: "Çakışmalar 12-16 ha, yani çok küçük. Çıktıyı kırmızı yap, sağ tık > Zoom To Layer ile tek tek bak."},
+    {ad: "Count Overlapping Features", not: "Çakışma alanlarını ayrı poligon olarak üretir; alanlarını da hesaplayabilirsin.", adimlar: [
+      {t: "Count Overlapping Features", s: "Analysis > Tools > <b>Count Overlapping Features</b>", kv: [["Input Features", "ilceler"], ["Output Feature Class", "ilceler_cakisma"], ["Minimum Overlap Count", "2"], ["Output Overlap Table", "ilceler_cakisma_tablo"]], h: "Çıktıda 4 poligon olmalı, hepsinde COUNT_ = 2. Overlap tablosunda her çakışma için 2 satır var: ORIG_OID hangi ilçelerin çakıştığını söyler.", uyari: "Çakışmalar 12-16 ha, yani çok küçük. Çıktıyı kırmızı yap, sağ tık > Zoom To Layer ile tek tek bak."},
       {t: "Çakışma alanını hesapla (hektar)", s: "ilceler_cakisma tablosunu aç. <b>Add Field</b> ile <b>alan_ha</b> (Double) ekle, sonra alan başlığına sağ tık > <b>Calculate Field</b> (Python 3):", kopya: ["!Shape_Area! / 10000"], kv: [["OBJECTID 1 · Bergama - Kınık", "15,4 ha"], ["OBJECTID 2 · Bornova - Kemalpaşa", "14,2 ha"], ["OBJECTID 3 · Seferihisar - Urla", "12,5 ha"], ["OBJECTID 4 · Tire - Ödemiş", "14,7 ha"]], h: "Shape_Area metrekaredir (TUREF TM27 metre birimli). 1 ha = 10.000 m², 1 km² = 1.000.000 m²; km² istersen 1000000'a böl (0,15 km² gibi küçük sayılar çıkar). Toplam çakışma yaklaşık 56,8 ha. Ondalıklar ArcGIS'te çok az farklı çıkabilir.", uyari: "Shape_Area alanı sadece geodatabase çıktısında olur. Çıktıyı shapefile olarak kaydettiysen alan_ha başlığına sağ tık > Calculate Geometry: Property Area, Area Unit Hectares."},
       {t: "İlçe adlarını bul", s: "Select By Location: Input Features <b>ilceler</b>, Relationship <b>Contains</b>, Selecting Features <b>ilceler_cakisma</b>. 8 ilçe seçilmeli. Çiftleri haritada çakışma alanına tıklayarak eşleştir.", h: "Contains kullan: Intersect seçersen çakışmaya kenardan değen komşular da seçilir."}
     ]},
-    {ad: "İki girdili Intersect", not: "Basic lisansta çalışır; çakışan ilçe adlarını doğrudan tabloda verir.", adimlar: [
+    {ad: "İki girdili Intersect", not: "Çakışan ilçe adlarını doğrudan tabloda verir.", adimlar: [
       {t: "Kopya al ve Intersect", s: "Önce kopya al: ilceler'e sağ tık > Data > <b>Export Features</b> > ilceler_kopya. Sonra Analysis > <b>Intersect</b>, Input Features'a <b>ilceler</b> ve <b>ilceler_kopya</b> (iki satır). Çıktı tablosunda Select By Attributes:", kopya: ["ilce_adi <> ilce_adi_1"], h: "Çıktıda iki ad alanı yan yana gelir (ikincisi genelde ilce_adi_1 olur, tabloda adını kontrol et). Adı farklı olan 8 satır kalır: her çakışma iki kez yazılır (A-B ve B-A), yani 4 çakışma.", uyari: "Input Features'a ilceler'i tek başına verme. Tek girdide ArcGIS çakışmaları üretmeyebilir; Esri belgesi bu durumu tanımlamıyor."}
     ]},
-    {ad: "Topology", not: "Standard / Advanced lisans ister; Basic lisansta 1. veya 2. yöntemi kullan.", adimlar: [
+    {ad: "Topology", not: "Kural tanımlayıp (Must Not Overlap) hataları Error Inspector'da listeler.", adimlar: [
       {t: "Feature Dataset oluştur", s: "Catalog > Databases > projenin geodatabase'ine (Untitled.gdb gibi) sağ tık > <b>New</b> > <b>Feature Dataset</b>.", kv: [["Feature Dataset Name", "topoloji"], ["Coordinate System", "ilceler'i seç (TUREF TM27, EPSG:5253)"]], h: "Topology sadece geodatabase içindeki bir feature dataset'te kurulabilir; shapefile üzerinde kurulamaz. Bu yüzden önce veriyi geodatabase'e taşıyoruz."},
       {t: "ilceler'i içe aktar", s: "Önce seçimi temizle: <b>Map</b> sekmesi > Selection > <b>Clear</b>. Sonra <b>topoloji</b> feature dataset'ine sağ tık > <b>Import</b> > <b>Feature Class(es)</b>.", kv: [["Input Features", "ilceler"], ["Output Geodatabase", "...gdb\topoloji"]], h: "Sonuçta topoloji'nin altında ilceler feature class'ı görünmeli. Attribute Table'ını açıp 30 kayıt olduğunu kontrol et.", uyari: "Önceki adımdaki Select By Location seçimi açık kalırsa araç sadece seçili 8 ilçeyi aktarır. Hatalar yine bulunur ama ObjectID'ler 1-8 olur ve ilçe adlarıyla eşleştirmek zorlaşır."},
       {t: "Sihirbaz 1/3 · Define", s: "Catalog'da <b>topoloji</b> feature dataset'ine sağ tık > <b>New</b> > <b>Topology</b>. Create Topology Wizard açılır; ilk sayfa Define:", kv: [["Topology Name", "ilceler_Topology"], ["XY Cluster Tolerance", "0.001 Meter (varsayılan kalsın)"], ["Number of XY Ranks", "1"], ["Feature Classes", "ilceler satırının kutusunu işaretle"], ["XY Rank", "kutuyu işaretleyince 1 olur"]], h: "Cluster tolerance, bundan yakın köşeleri aynı nokta sayar; Esri 0.001 m öneriyor. Tek katman olduğu için rank ayarına gerek yok. Sonra Next.", uyari: "ilceler kutusu boş kalırsa topolojiye hiç katman girmez; Next'e basmadan önce işaretli olduğunu kontrol et."},
@@ -192,17 +188,16 @@ b) Hata sayısını ve çakışan ilçe çiftlerini cevap.txt dosyasına yazın�
 Ana yollara (yol_tipi = 'Ana yol') 15 km mesafe içinde bulunan ve nüfusu 500.000'den büyük olan yerleşimleri seçerek cevap.shp adıyla kaydediniz.
 
 Koordinat sistemi: WGS 1984 (derece) - mesafeyi metre/kilometre olarak giriniz.`,
-  once: [
-    {t: "Ana yolları seç", s: "yollar katmanı > <b>Select By Attributes</b>:", kopya: ["yol_tipi = 'Ana yol'"], h: "Sonuç: 105 yol parçası. Değer büyük / küçük harf ve boşluk dahil birebir 'Ana yol'."}
-  ],
   yontemler: [
-    {ad: "Önce nüfus, sonra mesafe", not: "Nüfusu seçip Select By Location ile daraltır.", adimlar: [
+    {ad: "Select By Attributes + Select By Location", not: "Önce iki öznitelik seçimi, sonra konumla alt seçim.", adimlar: [
+      {t: "Ana yolları seç", s: "yollar katmanı > <b>Select By Attributes</b>:", kopya: ["yol_tipi = 'Ana yol'"], h: "Sonuç: 105 yol parçası. Değer büyük / küçük harf ve boşluk dahil birebir 'Ana yol'."},
       {t: "Büyük yerleşimleri seç", s: "yerlesimler katmanı > <b>Select By Attributes</b>:", kopya: ["nufus > 500000"], h: "Sonuç: 15 yerleşim. Veride nüfusu tam 500.000 olan yok, > ile >= aynı sonucu verir."},
       {t: "Mesafeyle daralt", s: "<b>Select By Location</b>", kv: [["Input Features", "yerlesimler"], ["Relationship", "Within a distance geodesic"], ["Selecting Features", "yollar (seçili 105 ana yol)"], ["Search Distance", "15 Kilometers"], ["Selection type", "Select subset from the current selection"]], uyari: "Selection type'ı New selection bırakırsan nüfus filtresi kaybolur."}
     ]},
-    {ad: "Önce mesafe, sonra nüfus", not: "Mesafeyle seçip Select By Attributes ile daraltır.", adimlar: [
-      {t: "Mesafeyle seç", s: "<b>Select By Location</b>", kv: [["Input Features", "yerlesimler"], ["Relationship", "Within a distance geodesic"], ["Selecting Features", "yollar (seçili 105 ana yol)"], ["Search Distance", "15 Kilometers"], ["Selection type", "New selection"]], h: "Önce ana yola yakın tüm yerleşimler seçilir; nüfus filtresi sonraki adımda."},
-      {t: "Nüfusla daralt", s: "yerlesimler katmanı > <b>Select By Attributes</b>, Selection type: <b>Select subset from the current selection</b>:", kopya: ["nufus > 500000"], uyari: "New selection seçersen mesafe filtresi kaybolur ve 15 büyük yerleşimin hepsi seçilir."}
+    {ad: "Definition Query + Select By Location", not: "İki katmanı önce Definition Query ile filtreler, sonra tek bir konum sorgusu yeterli olur.", adimlar: [
+      {t: "yollar'ı filtrele", s: "yollar katmanına sağ tık > <b>Properties</b> > <b>Definition Query</b> > <b>New definition query</b>. SQL moduna geçip yapıştır, Apply:", kopya: ["yol_tipi = 'Ana yol'"], h: "Haritada ve tabloda sadece 105 ana yol kalır. Filtre veriyi silmez, sadece katmanda gösterilenleri sınırlar."},
+      {t: "yerlesimler'i filtrele", s: "yerlesimler katmanına sağ tık > <b>Properties</b> > <b>Definition Query</b> > <b>New definition query</b>:", kopya: ["nufus > 500000"], h: "Katmanda 15 yerleşim kalır."},
+      {t: "Konumla seç", s: "<b>Select By Location</b>", kv: [["Input Features", "yerlesimler"], ["Relationship", "Within a distance geodesic"], ["Selecting Features", "yollar"], ["Search Distance", "15 Kilometers"], ["Selection type", "New selection"]], h: "İki katman da filtreli olduğu için araç sadece 15 büyük yerleşimi ve 105 ana yolu kullanır; alt seçim gerekmez. Sonuç: 11 yerleşim."}
     ]}
   ],
   sonra: [
@@ -215,28 +210,28 @@ Koordinat sistemi: WGS 1984 (derece) - mesafeyi metre/kilometre olarak giriniz.`
   ]
 },
 {
-  n: 8, ad: "NDVI analizi (Sentinel-2)", by: "BY.4 + BY.7", kritik: true, dk: 15, klasor: "soru08_ndvi",
+  n: 8, ad: "NDVI analizi", by: "BY.4 + BY.7", kritik: true, dk: 15, klasor: null, veriNot: "Görüntüyü kendin indirirsin: Sentinel-2 veya Landsat, hangisini istersen.",
   dosyalar: [],
-  soru: `Sentinel-2 L2A görüntüsünün B04 (kırmızı) ve B08 (yakın kızılötesi) bantlarını (10 m) kullanarak NDVI hesaplayınız. NDVI > 0,3 olan alanın toplamını km² olarak cevap.txt dosyasına yazınız.
+  soru: `Sentinel-2 veya Landsat görüntüsünün kırmızı ve yakın kızılötesi bantlarını kullanarak NDVI hesaplayınız. NDVI > 0,3 olan alanın toplamını km² olarak cevap.txt dosyasına yazınız.
 
-VERİYİ KENDİN İNDİR:
-1. https://browser.dataspace.copernicus.eu adresine giriş yap (ücretsiz hesap).
-2. Alan: Manisa - Gediz Ovası (Salihli-Turgutlu arası) gibi tarım+yerleşim karışık bir bölge seç. Yaklaşık 10 km x 10 km'lik bir kutu çiz.
-3. Tarih: Mayıs 2026, bulut oranı < %10, Sentinel-2 L2A.
-4. Download / Analytical: B04 ve B08, GeoTIFF, 32 bit float değil "16 bit" veya "Raw", 10 m çözünürlük, UTM 35N (EPSG:32635).`,
+VERİYİ KENDİN İNDİR (birini seç):
+- Sentinel-2 L2A: https://browser.dataspace.copernicus.eu
+- Landsat 8 / 9 Collection 2 Level-2: https://earthexplorer.usgs.gov
+
+Tarım + yerleşim karışık bir bölgeden (ör. Manisa - Gediz Ovası) bulutsuz bir görüntü seç.`,
   gorsel: true, ozelKontrol: true,
-  once: [
-    {t: "Veriyi indir ve aç", s: "Copernicus Browser'dan B04 ve B08'i indir, ikisini de haritaya ekle.", kopya: ["https://browser.dataspace.copernicus.eu"], h: "Properties > Source: EPSG:32635, hücre boyutu 10 x 10 m olmalı."},
-    {t: "Değer aralığını kontrol et", s: "Bantların değerleri yaklaşık 0 - 10000 arasında olmalı (yansıma x 10000).", uyari: "Görüntüyü .SAFE paketinden (jp2) aldıysan 2022 sonrası L2A ürünlerinde her banda +1000 ofset eklidir; o zaman aşağıdaki ofsetli formülü kullan. Copernicus Browser'ın Analytical indirmesi genelde bu ofseti zaten çıkarır."}
-  ],
   yontemler: [
-    {ad: "Raster Calculator", not: "Formülü elle yazarsın; Landsat için ölçek katsayısı da eklenebilir.", adimlar: [
-      {t: "NDVI hesapla", s: "Spatial Analyst > <b>Raster Calculator</b>:", kopya: ['(Float("B08") - Float("B04")) / (Float("B08") + Float("B04"))', '(Float("B08") - Float("B04")) / (Float("B08") + Float("B04") - 2000)'], h: "İlk ifade normal, ikincisi +1000 ofsetli veri için. Katman adlarını kendi katman adlarınla değiştir.", uyari: "Float unutulursa tam sayı bölmesi olur ve sonuç sadece 0 / 1 çıkar."},
-      {t: "Landsat kullanıyorsan", s: "Landsat'ta hücre 30 m ve bant numaraları farklı. Landsat 8 / 9: kırmızı <b>B4</b>, yakın kızılötesi <b>B5</b>. Landsat 5 / 7: kırmızı <b>B3</b>, yakın kızılötesi <b>B4</b>.<br>Önce sahne kenarındaki 0 değerli dolguyu NoData yap (her iki bant için), sonra Collection 2 Level-2 (SR_B4, SR_B5) verisinde ölçek katsayısıyla NDVI hesapla:", kopya: ['SetNull("SR_B4" == 0, "SR_B4")', 'SetNull("SR_B5" == 0, "SR_B5")', '(Float("SR_B5") * 0.0000275 - 0.2 - (Float("SR_B4") * 0.0000275 - 0.2)) / (Float("SR_B5") * 0.0000275 - 0.2 + Float("SR_B4") * 0.0000275 - 0.2)'], uyari: "Landsat 8 / 9'da B8 pankromatik banttır, NDVI'da kullanılmaz. Level-2 SR verisinde yansıma = DN x 0,0000275 - 0,2; bu -0,2 oranda birbirini götürmez, katsayıyı atlarsan NDVI bozulur.", h: "SetNull çıktılarını sırayla kullan; formüldeki katman adlarını kendi adlarınla değiştir. Level-1 (DN) verisinde katsayısız formül de yaklaşık sonuç verir ama Level-2 tercih edilir. Sentinel-2 kullanıyorsan bu adımı atla."}
+    {ad: "Sentinel-2", not: "Kırmızı B04, yakın kızılötesi B08 · hücre 10 m", adimlar: [
+      {t: "Görüntüyü indir", s: "Bulutsuz bir Sentinel-2 L2A görüntüsü seç, yaklaşık 10 km x 10 km'lik alan için <b>B04</b> ve <b>B08</b> bantlarını GeoTIFF olarak indir.", kopya: ["https://browser.dataspace.copernicus.eu"]},
+      {t: "ArcGIS Pro'da haritaya ekle", s: "<b>Map</b> sekmesi > <b>Add Data</b> > indirdiğin <b>B04</b> ve <b>B08</b> dosyalarını seç > OK. Ya da Catalog panelinden dosyaları haritaya sürükle.", h: "Katmana sağ tık > Properties > Source: koordinat sistemi UTM 35N (EPSG:32635), hücre boyutu 10 x 10 m olmalı."},
+      {t: "Raster Calculator'ı aç", s: "<b>Analysis</b> sekmesi > <b>Tools</b>. Açılan Geoprocessing panelinde <b>Raster Calculator</b> yazıp ara. Ya da Toolboxes > <b>Spatial Analyst Tools</b> > <b>Map Algebra</b> > <b>Raster Calculator</b>."},
+      {t: "NDVI hesapla", s: "Rasters listesinde katmanlara çift tıklayıp ifadeyi kur ya da aşağıdakini yapıştır. <b>Output raster</b>: ndvi > <b>Run</b>.", kopya: ['("B08" - "B04") / ("B08" + "B04")'], h: "Tırnak içindeki adlar, <b>Contents</b> panelinde gördüğün katman adlarıyla aynı olmalı."}
     ]},
-    {ad: "NDVI raster fonksiyonu", not: "Hazır NDVI fonksiyonu; bantları önce tek rasterde birleştirir.", adimlar: [
-      {t: "Bantları birleştir", s: "Data Management > <b>Composite Bands</b>", kv: [["Input Rasters", "1. B04, 2. B08 (sıra önemli)"], ["Output Raster", "b04_b08.tif"]], h: "Çıktıda 1. bant kırmızı, 2. bant yakın kızılötesi olur."},
-      {t: "NDVI fonksiyonu", s: "Imagery sekmesi > <b>Indices</b> > <b>NDVI</b> (ya da Raster Functions > NDVI):", kv: [["Raster", "b04_b08.tif"], ["Visible Band ID", "1"], ["Infrared Band ID", "2"], ["Scientific Output", "işaretli"]], h: "Sonuç geçici bir fonksiyon katmanıdır. Kalıcı yapmak için katmana sağ tık > Data > Export Raster > ndvi.tif. Pencere ve alan adları sürüme göre biraz farklı olabilir.", uyari: "Scientific Output kapalıysa değerler -1 ile 1 yerine 0 - 200 arası çıkar ve 0,3 eşiği çalışmaz."}
+    {ad: "Landsat 8 / 9", not: "Kırmızı SR_B4, yakın kızılötesi SR_B5 · hücre 30 m", adimlar: [
+      {t: "Görüntüyü indir", s: "Bulutsuz bir Landsat 8 / 9 Collection 2 Level-2 sahnesi seç, <b>SR_B4</b> (kırmızı) ve <b>SR_B5</b> (yakın kızılötesi) bantlarını indir.", kopya: ["https://earthexplorer.usgs.gov"], uyari: "Landsat 8 / 9'da B8 pankromatik banttır, NDVI'da kullanılmaz. Landsat 5 / 7 kullanırsan kırmızı B3, yakın kızılötesi B4."},
+      {t: "ArcGIS Pro'da haritaya ekle", s: "<b>Map</b> sekmesi > <b>Add Data</b> > adı <b>..._SR_B4.TIF</b> ve <b>..._SR_B5.TIF</b> ile biten dosyaları seç > OK. Ya da Catalog panelinden dosyaları haritaya sürükle.", h: "Sahne yaklaşık 185 x 180 km; istersen Clip Raster ile çalışma alanına kes. Hücre boyutu 30 x 30 m olmalı."},
+      {t: "Raster Calculator'ı aç", s: "<b>Analysis</b> sekmesi > <b>Tools</b>. Açılan Geoprocessing panelinde <b>Raster Calculator</b> yazıp ara. Ya da Toolboxes > <b>Spatial Analyst Tools</b> > <b>Map Algebra</b> > <b>Raster Calculator</b>."},
+      {t: "NDVI hesapla", s: "Level-2 verisinde yansıma = DN x 0,0000275 - 0,2; katsayıyı formüle koy. Aşağıdakini yapıştır, katman adlarını kendi adlarınla değiştir. <b>Output raster</b>: ndvi > <b>Run</b>.", kopya: ['("SR_B5" * 0.0000275 - 0.2 - ("SR_B4" * 0.0000275 - 0.2)) / ("SR_B5" * 0.0000275 - 0.2 + "SR_B4" * 0.0000275 - 0.2)'], uyari: "-0,2 oranda birbirini götürmez; katsayıyı atlarsan NDVI bozulur.", h: "Katman adları uzunsa (LC09_L2SP_..._SR_B5) Rasters listesinden çift tıklayarak eklemek daha kolay."}
     ]}
   ],
   sonra: [
@@ -269,7 +264,7 @@ Not: faylar.shp'deki uzunluk_km alanı fayın TAMAMININ uzunluğudur; il içinde
   ]
 },
 {
-  n: 10, ad: "A4 harita paftası", by: "BY.10", kritik: false, dk: 15, klasor: "soru10_pafta",
+  n: 10, ad: "A4 harita paftası", by: "BY.10", kritik: false, dk: 15, klasor: null, veriNot: "Bu soru Soru 3'te hazırladığın istatistik katmanını kullanır; ayrı veri yok.",
   dosyalar: [],
   soru: `Soru 3'te oluşturduğunuz nüfus değişim endeksi tematik haritasını A4 yatay bir paftaya yerleştiriniz. Paftada şunlar bulunmalıdır:
   - Başlık: "Türkiye'de İllere Göre Nüfus Değişimi (2023-2025)"
